@@ -34,7 +34,7 @@ def get_session_history(session_id):
     return store[session_id]
 
 
-model = init_chat_model("gpt-4.1-nano", model_provider="openai")
+model = init_chat_model("gpt-5-nano", model_provider="openai")
 model_struct = model.with_structured_output(QuizQuestions, method="json_schema")
 model_with_history = RunnableWithMessageHistory(model_struct, get_session_history)
 
